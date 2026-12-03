@@ -1,0 +1,578 @@
+:root {
+    --bg: #212820;
+    --bg2: #2b352b;
+    --panel: #1a201b;
+    --cell: #232b24;
+    --ink: #eef2ea;
+    --mut: #9aa89d;
+    --g: #407240;
+    --g2: #2f6b2f;
+    --line: #34403a;
+    --rest: #4a4220;
+    --restink: #f0dc9a;
+    color-scheme: dark
+}
+
+/* Home / Calendar / Profile / About (appended to the existing look) */
+.app {
+    min-height: calc(100vh - 90px)
+}
+
+.left {
+    background: var(--bg-panel)
+}
+
+.right {
+    background: var(--panel);
+    color: var(--ink)
+}
+
+.about {
+    color: var(--ink)
+}
+
+.app {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-height: 100vh
+}
+
+.left {
+    background: var(--bg);
+    color: #eef2ea;
+    padding: 24px 28px
+}
+
+.right {
+    background: var(--panel);
+    padding: 28px
+}
+
+h2 {
+    font-size: 18px;
+    margin: 22px 0 4px;
+    font-weight: 600
+}
+
+.sub {
+    color: #9fb0a2;
+    font-size: 13px;
+    margin: 0 0 6px
+}
+
+svg.body {
+    width: 100%;
+    max-width: 520px;
+    display: block;
+    margin: 0 auto
+}
+
+.sil {
+    stroke: var(--bg2);
+    fill: var(--bg2)
+}
+
+.m {
+    fill: #3f7a3f;
+    fill-opacity: .55;
+    stroke: #6fbf5f;
+    stroke-opacity: .6;
+    cursor: pointer;
+    transition: fill-opacity .15s
+}
+
+.m:hover {
+    fill-opacity: .95
+}
+
+.m.sel {
+    fill: #8bd36b;
+    fill-opacity: 1;
+    stroke: #fff
+}
+
+.m:focus-visible {
+    outline: 2px solid #fff
+}
+
+.lbl {
+    fill: #9fb0a2;
+    font-size: 11px;
+    text-anchor: middle
+}
+
+.detail {
+    background: var(--bg2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 12px
+}
+
+.detail h3 {
+    margin: 0 0 2px;
+    font-size: 17px
+}
+
+.ex {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 10px 0;
+    border-top: 1px solid #3a463b
+}
+
+.ex:first-of-type {
+    border-top: 0
+}
+
+.ex strong {
+    font-weight: 500
+}
+
+.ex span.sr {
+    color: #9ed78a;
+    font-size: 13px;
+    white-space: nowrap
+}
+
+.ex p {
+    grid-column: 1;
+    margin: 0;
+    color: #b6c4b8;
+    font-size: 12.5px
+}
+
+.ex button {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+.btn {
+    background: var(--g);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px
+}
+
+.btn:hover {
+    background: var(--g2)
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line)
+}
+
+.btn:focus-visible,
+.day:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--g);
+    outline-offset: 2px
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px
+}
+
+.head h2 {
+    margin: 0
+}
+
+.cnav {
+    display: flex;
+    gap: 6px
+}
+
+.dow,
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px
+}
+
+.dow div {
+    font-size: 12px;
+    color: var(--mut);
+    text-align: center;
+    padding: 4px 0
+}
+
+.day {
+    background: var(--cell);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    min-height: 64px;
+    padding: 6px;
+    text-align: left;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px
+}
+
+.day.out {
+    opacity: .35
+}
+
+.day.today {
+    border: 2px solid var(--g)
+}
+
+.day.sel {
+    background: #e3efdc;
+    color: #1b241c
+}
+
+.day.rest {
+    background: var(--rest);
+    color: var(--restink)
+}
+
+.day small {
+    font-size: 10.5px;
+    line-height: 1.2
+}
+
+.dots {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap
+}
+
+.dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--g)
+}
+
+.tip {
+    color: var(--mut);
+    font-size: 13px;
+    margin: 14px 0 0
+}
+
+dialog {
+    border: 0;
+    border-radius: 14px;
+    padding: 0;
+    width: min(460px, 92vw);
+    background: var(--panel);
+    color: var(--ink)
+}
+
+dialog::backdrop {
+    background: rgba(10, 15, 10, .6)
+}
+
+.dlg {
+    padding: 20px
+}
+
+.dlg h3 {
+    margin: 0 0 4px;
+    font-size: 18px
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px
+}
+
+.item small {
+    color: var(--mut)
+}
+
+.item button {
+    background: none;
+    border: 0;
+    color: var(--mut);
+    font-size: 18px
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+    flex-wrap: wrap
+}
+
+select {
+    font: inherit;
+    flex: 1;
+    min-width: 130px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--cell);
+    color: var(--ink)
+}
+
+.restbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    font-size: 14px
+}
+
+.detail {
+    display: none
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0
+}
+
+.stat {
+    background: var(--cell);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center
+}
+
+.stat b {
+    display: block;
+    font-size: 26px;
+    color: var(--g);
+    line-height: 1.2
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--mut)
+}
+
+.pd {
+    margin: 18px 0 4px;
+    font-size: 14px;
+    color: var(--mut);
+    font-weight: 500
+}
+
+#mdlg {
+    width: min(720px, 94vw)
+}
+
+.dh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px
+}
+
+.mgrid {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 18px
+}
+
+.exbtn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--cell);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 13.5px
+}
+
+.exbtn small {
+    display: block;
+    color: var(--mut);
+    margin-top: 2px
+}
+
+.exbtn.on {
+    border-color: var(--g);
+    background: #e3efdc;
+    color: #1b241c
+}
+
+.exbtn.on small {
+    color: #4d5f50
+}
+
+.exbtn:focus-visible,
+#mdlg a:focus-visible,
+#mdlg input:focus-visible {
+    outline: 2px solid var(--g);
+    outline-offset: 2px
+}
+
+.pill {
+    display: inline-block;
+    background: var(--g);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12.5px
+}
+
+.steps {
+    padding-left: 20px;
+    margin: 12px 0
+}
+
+.steps li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.55
+}
+
+#mdlg input[type=date] {
+    flex: 1;
+    min-width: 140px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--cell);
+    color: var(--ink);
+    font: inherit
+}
+
+@media (max-width:640px) {
+    .mgrid {
+        grid-template-columns: 1fr
+    }
+}
+
+.app.cal {
+    grid-template-columns: 1fr
+}
+
+.app.cal .left {
+    display: none
+}
+
+.app.cal .right {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto
+}
+
+.app.cal .day {
+    min-height: 96px
+}
+
+.about {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    line-height: 1.7
+}
+
+.about h2 {
+    margin-top: 0;
+    font-size: 24px
+}
+
+.about p {
+    color: var(--ink)
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important
+    }
+}
+
+.chk {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1;
+    cursor: pointer
+}
+
+.chk input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--g)
+}
+
+.done {
+    text-decoration: line-through;
+    opacity: .6
+}
+
+.dots i.ok {
+    background: #8bd36b;
+    outline: 1px solid var(--g)
+}
+
+.btn.ghost {
+    color: var(--text)
+}
+
+@media (max-width:860px) {
+    .app {
+        grid-template-columns: 1fr
+    }
+
+    .left,
+    .right {
+        padding: 20px 16px
+    }
+
+    .day,
+    .app.cal .day {
+        min-height: 56px
+    }
+
+    .header {
+        padding: 0 1rem
+    }
+}
+
+/* centre the native dialogs (the global reset removes their auto margin) */
+dialog {
+    margin: auto
+}
+
+.app-error {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    background: #7a2323;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 50
+}
+
+.app.cal {
+    background: var(--panel)
+}
+
+.day.sel {
+    background: #2f4a2f;
+    color: #fff
+}
