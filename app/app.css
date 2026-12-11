@@ -576,3 +576,80 @@ dialog {
     background: #2f4a2f;
     color: #fff
 }
+
+/* Feedback (About page) */
+.about .feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+.about .feedback h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.about .feedback label {
+    color: var(--mut);
+}
+
+.about .feedback textarea {
+    width: 100%;
+    min-height: 140px;
+    background: var(--cell);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    font: inherit;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.about .feedback textarea::placeholder {
+    color: var(--mut);
+}
+
+.about .feedback textarea:focus-visible {
+    outline: 2px solid var(--g);
+    outline-offset: 2px;
+}
+
+.about .fb-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--mut);
+}
+
+.about .fb-row button {
+    background: var(--g);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.about .fb-row button:hover {
+    filter: brightness(1.1);
+}
+
+.about .fb-row button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.about .fb-ok {
+    color: #8fd18f;
+    margin: 0;
+}
+
+.about .fb-err {
+    color: #ff9b9b;
+    margin: 0;
+}
